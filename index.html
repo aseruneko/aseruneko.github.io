@@ -1,200 +1,298 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ja">
 <head>
-<title>あせるねこ</title>
-<meta charset="utf-8">
-<link rel="icon" href="favicon.ico">
-<meta name="description" content="あせるねこのポートフォリオサイトです。">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" type="text/css" href="styles/bootstrap4/bootstrap.min.css">
-<link href="plugins/fontawesome-free-5.0.1/css/fontawesome-all.css" rel="stylesheet" type="text/css">
-<link rel="stylesheet" type="text/css" href="styles/main_styles.css">
-<link rel="stylesheet" type="text/css" href="styles/responsive.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>あせるねこ | aseruneko</title>
+  <meta name="description" content="あせるねこ（aseruneko）の作品集。ピンクにするニョロ姉、勘で作った競馬ゲーム、WORDLE ja などのゲーム、実況動画、制作を振り返るnoteの記事をまとめました。">
+  <meta name="theme-color" content="#0b0926">
+  <meta property="og:title" content="あせるねこ | aseruneko">
+  <meta property="og:description" content="あせるねこの作品集。ゲーム、実況動画、noteの記事をまとめました。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aseruneko.github.io/">
+  <meta property="og:image" content="https://aseruneko.github.io/images/space-cat.webp">
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/rounded-kana.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/portfolio.css">
+  <script src="js/portfolio.js" defer></script>
 </head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 16 16">
+      <path fill="none" stroke="currentColor" stroke-width="2" d="M2 14 14 2M3 2h11v11"/>
+    </symbol>
+    <symbol id="down" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M7 1h2v10h2V9h2V7h2v3h-2v2h-2v2H9v2H7v-2H5v-2H3v-2H1V7h2v2h2v2h2z"/>
+    </symbol>
+    <symbol id="controller" viewBox="0 0 26 18">
+      <path fill="currentColor" d="M4 2h3V1h3v1h6V1h3v1h3v2h2v4h1v7h-2v2h-4v-2h-2v-2H9v2H7v2H3v-2H1V8h1V4h2z"/>
+      <path fill="#241a48" d="M6 5h2v2h2v2H8v2H6V9H4V7h2zM19 5h2v2h-2zm-3 3h2v2h-2z"/>
+    </symbol>
+    <symbol id="x" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M18.87 2H22l-7.79 8.91L23.38 23H16.2l-5.62-7.37L4.12 23H1l8.12-9.27L.32 2h7.34l5.07 6.7L18.87 2Zm-1.1 18.88h1.96L6.59 4.01h-2.1z"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.59.1.79-.25.79-.56v-2.2c-3.25.71-3.94-1.38-3.94-1.38-.54-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.71.08-.71 1.18.09 1.8 1.21 1.8 1.21 1.04 1.79 2.74 1.27 3.41.97.1-.76.41-1.27.75-1.56-2.6-.3-5.33-1.3-5.33-5.78 0-1.28.46-2.32 1.21-3.14-.12-.29-.52-1.48.12-3.1 0 0 .99-.31 3.22 1.2a11.16 11.16 0 0 1 5.86 0c2.24-1.51 3.22-1.2 3.22-1.2.64 1.62.24 2.81.12 3.1a4.54 4.54 0 0 1 1.21 3.14c0 4.49-2.73 5.48-5.34 5.77.42.37.79 1.08.79 2.17v3.23c0 .31.21.67.8.56A11.7 11.7 0 0 0 12 .6Z"/>
+    </symbol>
+  </svg>
+  <a href="#works" class="skip">作品へスキップ</a>
 
-<body>
+  <div class="sky">
+    <div class="universe" aria-hidden="true">
+      <canvas id="stars"></canvas>
+      <img class="saturn" src="images/saturn.svg" width="120" height="84" alt="">
+      <i class="moon"></i>
+    </div>
+    <header class="wrap">
+      <a class="brand pixel" href="#top"><img src="images/mark.svg" width="40" height="33" alt="">aseruneko</a>
+      <nav aria-label="メイン">
+        <a href="#works">Works</a>
+        <a href="#note">note</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <div class="social">
+          <a href="https://x.com/aseruneko" aria-label="X（@aseruneko）"><svg aria-hidden="true"><use href="#x"/></svg></a>
+          <a href="https://github.com/aseruneko" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+        </div>
+        <button class="motion" type="button" hidden aria-label="アニメーションを停止">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path class="pause" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+            <path class="play" d="M3 2h3v1h2v2h3v2h2v2h-2v2H8v2H6v1H3z"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
 
-<div class="super_container">
-	
-	<!-- Header -->
+    <section class="intro wrap" aria-labelledby="name">
+      <div class="hello">
+        <h1 id="name">あせるねこ</h1>
+        <a class="cta" href="#works">作品を見る<svg aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <div class="flight">
+        <div class="hover">
+          <button class="cat" type="button" aria-label="宇宙を飛ぶ猫と遊ぶ" disabled>
+            <img src="images/space-cat.webp" alt="左耳が少し欠けた茶白の猫が、赤いマフラーをなびかせて宇宙を飛んでいる" width="1536" height="1024" fetchpriority="high" draggable="false">
+          </button>
+          <span class="meow" role="status"></span>
+        </div>
+      </div>
+    </section>
+  </div>
 
-	<header class="header d-flex flex-row justify-content-end align-items-center">
+  <main>
+    <section class="works wrap" id="works" aria-labelledby="works-title">
+      <div class="section-head">
+        <h2 class="pixel" id="works-title"><svg aria-hidden="true"><use href="#controller"/></svg>Works</h2>
+        <div class="filters" role="group" aria-label="作品を絞り込む" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+          <button type="button" data-filter="game" aria-pressed="false">ゲーム</button>
+          <button type="button" data-filter="video" aria-pressed="false">動画</button>
+        </div>
+      </div>
+      <p id="result" role="status" class="visually-hidden"></p>
+      <ul class="projects">
+        <li data-kind="game" class="unityroom">
+          <a href="https://unityroom.com/games/pink_nyoro">
+            <div class="cover">
+              <img src="images/works/pink_nyoro.webp" data-gif="images/works/pink_nyoro.gif" width="512" height="512" alt="">
+            </div>
+            <time datetime="2026-12-20">2026.12.20</time>
+            <h3>ピンクにするニョロ姉<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>シマエナガから宇宙まで、全部ピンクに！ 塗って稼いで、仲間や道具を増やしていくゲーム。</p>
+          </a>
+        </li>
+        <li data-kind="game" class="unityroom">
+          <a href="https://unityroom.com/games/yuiman">
+            <div class="cover">
+              <img src="images/works/yuiman.webp" data-gif="images/works/yuiman.gif" width="512" height="512" alt="">
+            </div>
+            <time datetime="2026-12-13">2026.12.13</time>
+            <h3><span>ユイマン・<wbr>コミュニケーション</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>「あら、そう」に「争う」が潜む。弾幕をよけ、隠れた言葉を撃ち抜く東方二次創作。</p>
+          </a>
+        </li>
+        <li data-kind="game" class="unityroom">
+          <a href="https://unityroom.com/games/koakuma">
+            <div class="cover">
+              <img src="images/works/koakuma.webp" data-gif="images/works/koakuma.gif" width="512" height="512" alt="">
+            </div>
+            <time datetime="2026-12-05">2026.12.05</time>
+            <h3><span>目的の本を<wbr>なんとか<wbr>見つける<wbr>程度の能力</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>飛び交う本からパチュリーの注文に合う本を集めよう。制限時間は60秒。東方二次創作。</p>
+          </a>
+        </li>
+        <li data-kind="game" class="unityroom">
+          <a href="https://unityroom.com/games/not_nodobotoke">
+            <div class="cover">
+              <img src="images/works/not_nodobotoke.webp" data-gif="images/works/not_nodobotoke.gif" width="512" height="512" loading="lazy" alt="">
+            </div>
+            <time datetime="2026-12-04">2026.12.04</time>
+            <h3><span>これは<wbr>喉仏では<wbr>ありません</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>骨をくるくる回して、喉仏かどうかを見分ける30秒。難しいモードでは火葬場が停電します。</p>
+          </a>
+        </li>
+        <li data-kind="game" class="unityroom">
+          <a href="https://unityroom.com/games/kankeiba">
+            <div class="cover">
+              <img src="images/works/kankeiba.webp" data-gif="images/works/kankeiba.gif" width="512" height="512" loading="lazy" alt="">
+            </div>
+            <time datetime="2026-12-03">2026.12.03</time>
+            <h3>勘で作った競馬ゲーム<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>競馬用語だけ教わって作った、たぶん競馬なゲーム。推し馬を選んで春夏秋冬の4レースに挑戦。</p>
+          </a>
+        </li>
+        <li data-kind="game" class="unityroom">
+          <a href="https://unityroom.com/games/hajiki_rhythm">
+            <div class="cover">
+              <img src="images/works/hajiki_rhythm.webp" data-gif="images/works/hajiki_rhythm.gif" width="512" height="512" loading="lazy" alt="">
+            </div>
+            <time datetime="2026-12-02">2026.12.02</time>
+            <h3>はじきのリズムで<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>文章題の数字を「速さ・時間・きょり」に振り分けよう。関係ない問題は紙ごとはじき返せ！</p>
+          </a>
+        </li>
+        <li data-kind="game" class="unityroom">
+          <a href="https://unityroom.com/games/stop_melos">
+            <div class="cover">
+              <img src="images/works/stop_melos.webp" data-gif="images/works/stop_melos.gif" width="512" height="512" loading="lazy" alt="">
+            </div>
+            <time datetime="2026-11-30">2026.11.30</time>
+            <h3>止まれメロス<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>走り出したメロスを、資材を置いて食い止めよう。セリヌンティウスが頼りの物理パズル。</p>
+          </a>
+        </li>
+        <li data-kind="game" class="unityroom">
+          <a href="https://unityroom.com/games/carthago_must_die">
+            <div class="cover">
+              <img src="images/works/carthago_must_die.webp" data-gif="images/works/carthago_must_die.gif" width="512" height="512" loading="lazy" alt="">
+            </div>
+            <time datetime="2026-11-30">2026.11.30</time>
+            <h3><span>カルタゴ滅ぶべし、<wbr>何が何でも</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>どんなお題からでも連想をつないで、最後は「カルタゴ滅ぶべし！」にこじつけよう。</p>
+          </a>
+        </li>
+        <li data-kind="game" class="unityroom">
+          <a href="https://unityroom.com/games/tetrisia_reiwa">
+            <div class="cover">
+              <img src="images/works/tetrisia_reiwa.webp" data-gif="images/works/tetrisia_reiwa.gif" width="512" height="512" loading="lazy" alt="">
+            </div>
+            <time datetime="2026-11-29">2026.11.29</time>
+            <h3><span>上原ミノ子は<wbr>テトリスで<wbr>貴方が<wbr>キレている所を<wbr>見たい</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>ミノ子が次々に送り込む、変な形のブロックたち。最後の特殊ミノまで置けるかな？</p>
+          </a>
+        </li>
+        <li data-kind="game">
+          <a href="https://aseruneko.itch.io/the-borad-game-you-dont-know">
+            <div class="cover"><img src="images/works/board.png" width="996" height="559" loading="lazy" alt=""></div>
+            <time datetime="2026-05-09">2026.05.09</time>
+            <h3>The Board Game You Don't Know<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>後輩がルールを教えてくれない。相手の一手と会話から勝ち方を探る短編パズル。</p>
+          </a>
+        </li>
+        <li data-kind="game">
+          <a href="https://aseruneko.itch.io/a-la-yacht">
+            <div class="cover"><img src="images/works/yacht.png" width="886" height="498" loading="lazy" alt=""></div>
+            <time datetime="2026-05-03">2026.05.03</time>
+            <h3>a la Yacht<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>サイコロを振るのはAI。作戦を練って出目を改造し、目指せ10兆ドル！</p>
+          </a>
+        </li>
+        <li data-kind="game">
+          <a href="WORDLEja/index.html">
+            <div class="cover"><img src="images/works/wordle.png" width="960" height="540" loading="lazy" alt="回答履歴は「あせるねこ」「ほしぞらを」「とびまわる」"></div>
+            <time datetime="2022-01-15">2022.01.15</time>
+            <h3>WORDLE ja<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>ひらがな5文字の言葉当て。好きなシード値を選んで、何度でも挑戦できます。</p>
+          </a>
+        </li>
+        <li data-kind="video">
+          <a href="https://www.nicovideo.jp/user/94624768/series/102045">
+            <div class="cover"><img src="images/works/world-of-horror.jpg" width="640" height="360" loading="lazy" alt=""></div>
+            <time datetime="2020-03-01">2020.03.01</time>
+            <h3>きりたんの恐怖の世界<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>東北きりたんとずん子が口裂け女や赤マントに挑む『恐怖の世界』の実況。番外編を含む全21本。</p>
+          </a>
+        </li>
+        <li data-kind="game">
+          <a href="https://orteil.dashnet.org/igm/?g=https://aseruneko.github.io/works/haishinclicker/haishinclicker.txt">
+            <div class="cover stream"><img src="works/haishinclicker/src/game_jikkyou.png" width="256" height="256" loading="lazy" alt=""></div>
+            <time datetime="2020-02-22">2020.02.22</time>
+            <h3>配信クリッカー<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>配信者になって、クリックでチャンネル登録者を増やすゲーム。Idle Game Makerで制作。</p>
+          </a>
+        </li>
+        <li data-kind="video">
+          <a href="https://www.nicovideo.jp/watch/sm36353767">
+            <div class="cover"><img src="images/works/door.jpg" width="960" height="540" loading="lazy" alt=""></div>
+            <time datetime="2020-02-12">2020.02.12</time>
+            <h3>きりたん in 精神病棟<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p>Rusty Lakeのゲーム『The White Door』のVOICEROID実況プレイ。完結済み。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
 
-		<!-- Logo -->
-		<div class="logo_container mr-auto">
-			<div class="logo">
-				<a href="#">aseruneko</a>
-			</div>
-		</div>
+    <section id="note" class="writing wrap" aria-labelledby="note-title">
+      <div class="section-head">
+        <h2 class="pixel" id="note-title">
+          <svg viewBox="0 0 24 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 1h8v1h2v1h2V2h2V1h8v16h-8v1h-2v1h-2v-1H9v-1H1z"/>
+            <path fill="var(--ink)" d="M11 4h2v12h-2zM3 5h6v2H3zm0 4h6v2H3zm12-4h6v2h-6zm0 4h6v2h-6z"/>
+          </svg>note
+        </h2>
+        <a href="https://note.com/aseruneko">記事一覧へ<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <ul class="articles">
+        <li>
+          <a href="https://note.com/aseruneko/n/n75f723f36774">
+            <div class="cover"><img src="images/games-note.png" width="640" height="335" loading="lazy" alt=""></div>
+            <time datetime="2026-12-26">2026.12.26</time>
+            <h3><span>私が作った<wbr>ゲームたちの<wbr>紹介と動機</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+          </a>
+        </li>
+        <li>
+          <a href="https://note.com/aseruneko/n/n55279a3a9fa8">
+            <div class="cover"><img src="images/ai-note.png" width="640" height="335" loading="lazy" alt=""></div>
+            <time datetime="2026-12-26">2026.12.26</time>
+            <h3><span>AIでゲーム？<wbr>Slop?を<wbr>1ヶ月で9本<wbr>作成した件の<wbr>懺悔と論考</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+          </a>
+        </li>
+      </ul>
+    </section>
 
-		<!-- Main Navigation -->
-		<nav class="main_nav justify-self-end">
-			<ul class="nav_items">
-				<li class="active"><a href="index.html"><span>home</span></a></li>
-				<li><a href="works.html"><span>works</span></a></li>
-				<li><a href="contact.html"><span>contact</span></a></li>
-			</ul>
-		</nav>
+    <section id="about" class="about wrap" aria-labelledby="about-title">
+      <h2 class="pixel" id="about-title"><img src="images/mark.svg" width="40" height="33" alt="">About</h2>
+      <p>Flash全盛期からネットを<wbr>うろうろしている、<wbr>あせるねこです。</p>
+      <p>大学では社会学とジェンダーを学び、<wbr>今はWebエンジニアとして働いています。</p>
+      <p>ボードゲームとTRPG、<wbr>それからペンギンと<wbr>スズメ目の鳥が好きです。</p>
+    </section>
 
-		<!-- Hamburger -->
-		<div class="hamburger_container">
-			<span class="hamburger_text">Menu</span>
-			<span class="hamburger_icon"></span>
-		</div>
-
-	</header>
-
-	<!-- Menu -->
-
-	<div class="fs_menu_overlay"></div>
-	<div class="fs_menu_container">
-		<div class="fs_menu_shapes"><img src="images/cat-silhouette.png" alt=""></div>
-		<nav class="fs_menu_nav">
-			<ul class="fs_menu_list">
-				<li><a href="index.html"><span><span>H</span>Home</span></a></li>
-				<li><a href="works.html"><span><span>W</span>Works</span></a></li>
-				<li><a href="contact.html"><span><span>C</span>Contact</span></a></li>
-			</ul>
-		</nav>
-		<div class="fs_social_container d-flex flex-row justify-content-end align-items-center">
-			<ul class="fs_social">
-				<li><a href="https://twitter.com/aseruneko"><i class="fab fa-twitter trans_300"></i></a></li>
-				<li><a href="https://github.com/aseruneko"><i class="fab fa-github trans_300"></i></a></li>
-				<li><a href="https://atcoder.jp/users/aseruneko"><i class="fas fa-laptop trans_300"></i></a></li>
-			</ul>
-		</div>
-	</div>
-
-	<!-- Hero -->
-	
-	<div class="home">
-		<div class="hero_slider_container slider_prlx">
-			<div class="main_slider_item_bg" style="background-image:url(images/freecat.jpg)"></div>
-			<div class="main_slider_shapes"><img src="images/cat-silhouette2r.png" alt=""></div>
-			<div class="container">
-				<div class="row">
-					<div class="col slider_content_col">
-						<div class="main_slider_content">
-							<h1><span>cats</span> are watching you!</h1>
-							<p>ネコチャンを可愛がってください</p>
-							<div class="button discover_button">
-								<a href="https://www.pexels.com/ja-jp/search/cat/" class="d-flex flex-row align-items-center justify-content-center">より多くの猫<img src="images/arrow_right.svg" alt=""></a>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div class="home_social_container d-flex flex-row justify-content-end align-items-center">
-		<ul class="home_social">
-			<li><a href="https://twitter.com/aseruneko"><i class="fab fa-twitter trans_300"></i></a></li>
-			<li><a href="https://github.com/aseruneko"><i class="fab fa-github trans_300"></i></a></li>
-			<li><a href="https://atcoder.jp/users/aseruneko"><i class="fas fa-laptop trans_300"></i></a></li>
-		</ul>
-	</div>
-
-	<!-- Testimonials -->
-
-	<div class="testimonials">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-6 offset-lg-3 text-center section_title section_title_dark">
-					<h2>aseruneko<span>猫</span></h2>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-lg-10 offset-lg-1">
-					<div class="testimonials_container">
-						<div class="testimonials_container_inner"></div>
-
-						<div class="testimonials_item d-flex flex-column align-items-center justify-content-center text-center">
-							<div class="testimonials_content">
-								<div class="test_user_pic"><img src="images/aseruneko.png" alt=""></div>
-								<div class="test_name">aseruneko</div>
-								<div class="test_title">野良猫</div>
-								<p>灘中学校・高等学校卒、京都大学総合人間学部2020卒の新卒エンジニア猫。大学での専門は社会学 / ジェンダー。小学校のときからゲーム作ったり作らなかったりしてます。FLASH黄金期からネットにいます。実用本を読むのが好き。ペンギンやスズメ目が好き。</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- Services -->
-
-	<div class="services prlx_parent">
-		<div class="services_background prlx" style="background-image:url(images/catground.png)"></div>
-		<div class="services_shapes"><img src="images/cat-silhouette3re.png" alt=""></div>
-
-		<div class="container">
-			<div class="row">
-
-				<div class="col-lg-4 service_item text-left d-flex flex-column align-items-start justify-content-start">
-					<div class="icon_container d-flex flex-column justify-content-end">
-						<img src="images/icon_4.svg" alt="">
-					</div>
-					<h3>プログラミング</h3>
-					<p>Java / javascript / Haskell / C++ / Python 使って、Webサイト作ったり、ECサイト作ったり、ゲーム作ったり、競技プログラミングしたり</p>
-				</div>
-
-				<div class="col-lg-4 service_item text-left d-flex flex-column align-items-start justify-content-start">
-					<div class="icon_container d-flex flex-column justify-content-end">
-						<img src="images/icon_5.svg" alt="">
-					</div>
-					<h3>興味あること</h3>
-					<p>プログラミング / 論理学 / 計算機科学 / 社会学 / 社会心理学 / ジェンダー / 英語 / 中国語 / ボードゲーム / TRPG</p>
-				</div>
-
-				<div class="col-lg-4 service_item text-left d-flex flex-column align-items-start justify-content-start">
-					<div class="icon_container d-flex flex-column justify-content-end">
-						<img src="images/icon_3.svg" alt="">
-					</div>
-					<h3>実績</h3>
-					<p>最近作ったのはworksを参照 / 競技プログラミングは<a href="https://atcoder.jp/users/aseruneko">ここ</a> / 国際化学オリンピック元代表候補 / 第2回科学の甲子園準優勝 / 全国高校新聞コンクール入賞</p>
-				</div>
-
-			</div>
-
-			<div class="row">
-				<div class="col text-center">
-					<div class="button services_button">
-						<a href="https://www.pexels.com/ja-jp/search/cat/" class="d-flex flex-row align-items-center justify-content-center">より多くの猫<img src="images/arrow_right.svg" alt=""></a>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- Footer -->
-
-	<footer class="footer">
-		<div class="container">
-			<div class="row footer_content d-flex flex-sm-row flex-column align-items-center">
-				<div class="col-sm-6 cr text-sm-left text-center">
-					<p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-				</div>
-				<div class="col-sm-6 text-sm-right text-center">
-					<div class="footer_social_container">
-						<ul class="footer_social">
-							<li><a href="https://twitter.com/aseruneko"><i class="fab fa-twitter trans_300"></i></a></li>
-							<li><a href="https://github.com/aseruneko"><i class="fab fa-github trans_300"></i></a></li>
-							<li><a href="https://atcoder.jp/users/aseruneko"><i class="fas fa-laptop trans_300"></i></a></li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-	</footer>
-
-</div>
-
-<script src="js/custom.js"></script>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 class="pixel" id="contact-title">
+          <svg viewBox="0 0 24 18" fill="currentColor" aria-hidden="true">
+            <path d="M1 1h22v16H1z"/>
+            <path stroke="#332350" stroke-width="2" d="M2 3h2v2h2v2h3v2h2v1h2V9h2V7h3V5h2V3h2" fill="none"/>
+          </svg>Contact
+        </h2>
+        <p>ご連絡はメールかXへどうぞ。</p>
+        <div class="contact-links">
+          <a href="mailto:aseruneko@gmail.com">aseruneko@gmail.com <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://x.com/aseruneko"><svg aria-hidden="true"><use href="#x"/></svg>@aseruneko <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <small>© aseruneko</small>
+    <div>
+      <a href="https://unityroom.com/users/aseruneko">unityroom</a>
+      <a href="https://github.com/aseruneko">GitHub</a>
+      <a href="https://aseruneko.itch.io/">itch.io</a>
+      <a href="https://note.com/aseruneko">note</a>
+      <a href="https://atcoder.jp/users/aseruneko">AtCoder</a>
+    </div>
+    <a class="back" href="#top" aria-label="ページの先頭へ"><svg aria-hidden="true"><use href="#down"/></svg></a>
+  </footer>
 </body>
-
 </html>
