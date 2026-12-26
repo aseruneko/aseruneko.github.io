@@ -1,23 +1,4 @@
 @charset "utf-8";
-/* CSS Document */
-
-/******************************
-
-COLOR PALETTE
-
-
-
-
-[Table of Contents]
-
-1. Fonts
-2. Body and some general stuff
-3. Header
-
-
-
-******************************/
-
 /***********
 1. Fonts
 ***********/
@@ -243,10 +224,6 @@ section
 	height: 66px;
 	background: #ff4200;
 	overflow: hidden;
-}
-.line_button
-{
-	border: solid 1px #FFFFFF;
 }
 .button a
 {
@@ -686,54 +663,6 @@ section
 }
 
 /*********************************
-7. Section Title
-*********************************/
-
-.section_title h2
-{
-	display: inline-block;
-	position: relative;
-	font-weight: 600;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-	color: #FFFFFF;
-	line-height: 1.35;
-	margin-bottom: 116px;
-}
-.section_title h2 span
-{
-	display: block;
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	-webkit-transform: translate(-50%, -50px);
-	-moz-transform: translate(-50%, -50px);
-	-ms-transform: translate(-50%, -50px);
-	-o-transform: translate(-50%, -50px);
-	transform: translate(-50%, -50px);
-	font-size: 72px;
-	font-weight: 900;
-	color: #ff0000;
-	opacity: 0.32;
-}
-.section_title h2::before
-{
-	display: block;
-	position: absolute;
-	bottom: 61px;
-	left: 50%;
-	-webkit-transform: translateX(-50%);
-	-moz-transform: translateX(-50%);
-	-ms-transform: translateX(-50%);
-	-o-transform: translateX(-50%);
-	transform: translateX(calc(-50% - 4px));
-	width: 2px;
-	height: 45px;
-	content: '';
-	background: #FFFFFF;
-}
-
-/*********************************
 9. Page Top
 *********************************/
 
@@ -795,23 +724,6 @@ section
 	padding-top: 120px;
 	padding-bottom: 120px;
 }
-.services_background
-{
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background-repeat: no-repeat;
-	background-size: cover;
-	background-position: center center;
-}
-.services_shapes
-{
-	position: absolute;
-	top: 116px;
-	right: 0;
-}
 .service_item
 {
 	margin-bottom: 30px;
@@ -840,156 +752,6 @@ section
 	margin-top: 66px;
 	margin-left: auto;
 	margin-right: auto;
-}
-
-/*********************************
-9. Cards
-*********************************/
-
-.zeta_cards
-{
-	width: 100%;
-}
-.zeta_card
-{
-	padding-top: 208px;
-	padding-bottom: 195px;
-	padding-left: 134px;
-	padding-right: 100px;
-}
-.zeta_card_content
-{
-
-}
-.zeta_card_content h2
-{
-	font-size: 24px;
-	letter-spacing: 0.2em;
-	color: #FFFFFF;
-	text-transform: uppercase;
-	margin-bottom: 27px;
-}
-.zeta_card_content p
-{
-	color: #FFFFFF;
-}
-.zeta_card_button
-{
-	margin-top: 46px;
-}
-.zeta_card_background
-{
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	z-index: -1;
-	background-repeat: no-repeat;
-	background-size: cover;
-	background-position: center center;
-}
-
-/*********************************
-11. Picture Boxes
-*********************************/
-
-.picture_boxes
-{
-	padding-top: 132px;
-	padding-bottom: 118px;
-}
-.card
-{
-	border: none;
-}
-.pic_box_title
-{
-	text-transform: uppercase;
-	font-weight: 600;
-	letter-spacing: 0.2em;
-	margin-top: 40px;
-	margin-bottom: 31px;
-}
-.pic_box_link
-{
-	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: 0.2em;
-	color: #ff4200;
-	text-transform: uppercase;
-	margin-top: 11px;
-	-webkit-transition: all 200ms ease;
-	-moz-transition: all 200ms ease;
-	-ms-transition: all 200ms ease;
-	-o-transition: all 200ms ease;
-	transition: all 200ms ease;
-}
-.pic_box_link svg
-{
-	margin-left: 3px;
-}
-.arrow_poly
-{
-	-webkit-transition: all 200ms ease;
-	-moz-transition: all 200ms ease;
-	-ms-transition: all 200ms ease;
-	-o-transition: all 200ms ease;
-	transition: all 200ms ease;
-}
-.pic_box_link:hover
-{
-	color: #fd9672;
-}
-.pic_box_link:hover .arrow_poly
-{
-	fill: #fd9672;
-}
-
-/*********************************
-11. Contact
-*********************************/
-
-.contact
-{
-	padding-top: 192px;
-	padding-bottom: 120px;
-}
-.contact_background
-{
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background-repeat: no-repeat;
-	background-size: cover;
-	background-position: center center;
-}
-.contact_shapes
-{
-	position: absolute;
-	bottom: 0;
-	left: 50%;
-	-webkit-transform: translateX(-50%);
-	-moz-transform: translateX(-50%);
-	-ms-transform: translateX(-50%);
-	-o-transform: translateX(-50%);
-	transform: translateX(calc(-50% - 40px));
-}
-.contact_title h2
-{
-	margin-bottom: 54px;
-}
-.contact_text p
-{
-	color: #FFFFFF;
-}
-.contact_button
-{
-	margin-left: auto;
-	margin-right: auto;
-	margin-top: 60px;
 }
 
 /*********************************
