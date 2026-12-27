@@ -1,6 +1,6 @@
 (() => {
   const filters = document.querySelector('.filters');
-  const projects = document.querySelectorAll('.projects li');
+  const projects = document.querySelectorAll('.projects > li');
   filters.hidden = false;
   filters.addEventListener('click', event => {
     const selected = event.target.closest('button');

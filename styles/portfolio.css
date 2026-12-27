@@ -292,6 +292,24 @@ h3 svg { color: var(--lavender); width: .75em; height: .75em; }
 h3 span { word-break: keep-all; overflow-wrap: anywhere; }
 a:hover h3, a:hover h3 svg { color: var(--gold); }
 .projects p { font-size: 14px; color: var(--soft); letter-spacing: .03em; }
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: start;
+  gap: 5px;
+  margin-top: 10px;
+}
+.work-tags li {
+  padding: 2px 8px;
+  color: #e3dbfa;
+  background: #25203e;
+  border: 1px solid #54496f;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+}
 
 /* Articles */
 .writing { padding: 32px 0 88px; }
@@ -376,7 +394,8 @@ footer div { gap: 28px; margin-left: auto; margin-right: 36px; }
     align-content: center;
   }
   time { font-size: 12px; }
-  .unityroom .cover { grid-row: 1/4; width: 100%; align-self: center; border-radius: 12px; }
+  .unityroom .cover { grid-row: 1/5; width: 100%; align-self: center; border-radius: 12px; }
+  .unityroom .work-tags { margin-top: 3px; }
   .unityroom time { margin: 0; }
   .unityroom h3 { font-size: clamp(16px, 3vw, 19px); margin: 0; align-self: center; }
   .unityroom p { align-self: start; font-size: clamp(13px, 2.6vw, 15px); line-height: 1.65; }
