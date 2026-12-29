@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>あせるねこ | aseruneko</title>
-  <meta name="description" content="あせるねこ（aseruneko）の作品集。ピンクにするニョロ姉、勘で作った競馬ゲーム、WORDLE ja などのゲーム、実況動画、制作を振り返るnoteの記事をまとめました。">
+  <meta name="description" content="あせるねこ（aseruneko）の作品集。鏡もちタワーマン、ポイントカードはおもちですが、WORDLE ja などのゲーム、実況動画、制作を振り返るnoteの記事をまとめました。">
   <meta name="theme-color" content="#0b0926">
   <meta property="og:title" content="あせるねこ | aseruneko">
   <meta property="og:description" content="あせるねこの作品集。ゲーム、実況動画、noteの記事をまとめました。">
@@ -12,6 +12,18 @@
   <meta property="og:url" content="https://aseruneko.github.io/">
   <meta property="og:image" content="https://aseruneko.github.io/images/space-cat.webp">
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <script>
+    // Choose the language before the first paint, even when storage is blocked.
+    (() => {
+      let language;
+      try { language = localStorage.getItem('aseruneko.language'); } catch {}
+      if (language !== 'ja' && language !== 'en') {
+        const locale = navigator.language || navigator.languages?.[0] || 'en';
+        language = /^ja(-|$)/i.test(locale) ? 'ja' : 'en';
+      }
+      document.documentElement.lang = language;
+    })();
+  </script>
   <link rel="preload" href="fonts/rounded-kana.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/portfolio.css">
   <script src="js/portfolio.js" defer></script>
@@ -35,7 +47,7 @@
       <path fill="currentColor" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.59.1.79-.25.79-.56v-2.2c-3.25.71-3.94-1.38-3.94-1.38-.54-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.71.08-.71 1.18.09 1.8 1.21 1.8 1.21 1.04 1.79 2.74 1.27 3.41.97.1-.76.41-1.27.75-1.56-2.6-.3-5.33-1.3-5.33-5.78 0-1.28.46-2.32 1.21-3.14-.12-.29-.52-1.48.12-3.1 0 0 .99-.31 3.22 1.2a11.16 11.16 0 0 1 5.86 0c2.24-1.51 3.22-1.2 3.22-1.2.64 1.62.24 2.81.12 3.1a4.54 4.54 0 0 1 1.21 3.14c0 4.49-2.73 5.48-5.34 5.77.42.37.79 1.08.79 2.17v3.23c0 .31.21.67.8.56A11.7 11.7 0 0 0 12 .6Z"/>
     </symbol>
   </svg>
-  <a href="#works" class="skip">作品へスキップ</a>
+  <a href="#works" class="skip"><span lang="ja">作品へスキップ</span><span lang="en">Skip to works</span></a>
 
   <div class="sky">
     <div class="universe" aria-hidden="true">
@@ -45,14 +57,20 @@
     </div>
     <header class="wrap">
       <a class="brand pixel" href="#top"><img src="images/mark.svg" width="40" height="33" alt="">aseruneko</a>
-      <nav aria-label="メイン">
+      <nav aria-label="メイン" data-label-en="Main">
         <a href="#works">Works</a>
         <a href="#note">note</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <div class="social">
-          <a href="https://x.com/aseruneko" aria-label="X（@aseruneko）"><svg aria-hidden="true"><use href="#x"/></svg></a>
+          <a href="https://x.com/aseruneko" aria-label="X (@aseruneko)"><svg aria-hidden="true"><use href="#x"/></svg></a>
           <a href="https://github.com/aseruneko" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+        </div>
+      </nav>
+      <div class="controls">
+        <div class="language" role="group" aria-label="表示言語" data-label-en="Language" hidden>
+          <button type="button" lang="ja">日本語</button>
+          <button type="button" lang="en">English</button>
         </div>
         <button class="motion" type="button" hidden aria-label="アニメーションを停止">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -60,18 +78,18 @@
             <path class="play" d="M3 2h3v1h2v2h3v2h2v2h-2v2H8v2H6v1H3z"/>
           </svg>
         </button>
-      </nav>
+      </div>
     </header>
 
     <section class="intro wrap" aria-labelledby="name">
       <div class="hello">
-        <h1 id="name">あせるねこ</h1>
-        <a class="cta" href="#works">作品を見る<svg aria-hidden="true"><use href="#down"/></svg></a>
+        <h1 id="name"><span lang="ja">あせるねこ</span><span lang="en">aseruneko</span></h1>
+        <a class="cta" href="#works"><span lang="ja">作品を見る</span><span lang="en">See my work</span><svg aria-hidden="true"><use href="#down"/></svg></a>
       </div>
       <div class="flight">
         <div class="hover">
-          <button class="cat" type="button" aria-label="宇宙を飛ぶ猫と遊ぶ" disabled>
-            <img src="images/space-cat.webp" alt="左耳が少し欠けた茶白の猫が、赤いマフラーをなびかせて宇宙を飛んでいる" width="1536" height="1024" fetchpriority="high" draggable="false">
+          <button class="cat" type="button" aria-label="宇宙を飛ぶ猫と遊ぶ" data-label-en="Play with the space cat" disabled>
+            <img src="images/space-cat.webp" alt="左耳が少し欠けた茶白の猫が、赤いマフラーをなびかせて宇宙を飛んでいる" data-alt-en="An orange and white cat with a nick in its left ear flies through space, red scarf streaming behind it." width="1536" height="1024" fetchpriority="high" draggable="false">
           </button>
           <span class="meow" role="status"></span>
         </div>
@@ -83,164 +101,210 @@
     <section class="works wrap" id="works" aria-labelledby="works-title">
       <div class="section-head">
         <h2 class="pixel" id="works-title"><svg aria-hidden="true"><use href="#controller"/></svg>Works</h2>
-        <div class="filters" role="group" aria-label="作品を絞り込む" hidden>
-          <button type="button" data-filter="all" aria-pressed="true">すべて</button>
-          <button type="button" data-filter="game" aria-pressed="false">ゲーム</button>
-          <button type="button" data-filter="video" aria-pressed="false">動画</button>
+        <div class="filters" role="group" aria-label="作品を絞り込む" data-label-en="Filter works" hidden>
+          <button type="button" data-filter="all" aria-pressed="true"><span lang="ja">すべて</span><span lang="en">All</span></button>
+          <button type="button" data-filter="game" aria-pressed="false"><span lang="ja">ゲーム</span><span lang="en">Games</span></button>
+          <button type="button" data-filter="video" aria-pressed="false"><span lang="ja">動画</span><span lang="en">Videos</span></button>
         </div>
       </div>
       <p id="result" role="status" class="visually-hidden"></p>
       <ul class="projects">
-        <li data-kind="game" class="unityroom">
+        <li data-kind="game" class="square">
+          <a href="https://aseruneko.itch.io/mochi-tower-man">
+            <div class="cover mochi">
+              <img src="images/works/mochi-tower-man.png" data-gif="images/works/mochi-tower-man.gif" width="630" height="500" alt="">
+            </div>
+            <time datetime="2026-12-30">2026.12.30</time>
+            <h3><span lang="ja">鏡もちタワーマン</span><span lang="en">Mochi Tower Man</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">ねらえ、鏡もち100段重ね！ はみ出すと切れちゃうけど、ぴったり積めば少しだけ幅が戻ります。</p>
+            <p lang="en">Can you stack 100 layers of mochi? Any overhang gets sliced off. Line up a perfect drop to regain a little width.</p>
+            <ul class="work-tags" aria-label="作品タグ">
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
+              <li>itch.io</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
+              <li lang="ja">日本語・英語</li>
+              <li lang="en">Japanese &amp; English</li>
+            </ul>
+          </a>
+        </li>
+        <li data-kind="game" class="square">
+          <a href="https://aseruneko.itch.io/mochi-points-card">
+            <div class="cover mochi">
+              <img src="images/works/mochi-points-card.png" data-gif="images/works/mochi-points-card.gif" width="630" height="500" alt="">
+            </div>
+            <time datetime="2026-12-30">2026.12.30</time>
+            <h3><span lang="ja">ポイントカードは<wbr>おもちですが</span><span lang="en">My Card Is Mochi</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">レジで聞かれた「ポイントカードはおもちですか？」。おもちを並べて色を合わせ、3分でカードを作ろう！</p>
+            <p lang="en">No points card at checkout? You’ve got mochi and three minutes. Color, rotate and arrange the pieces to match the card.</p>
+            <ul class="work-tags" aria-label="作品タグ">
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
+              <li>itch.io</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
+              <li lang="ja">日本語・英語</li>
+              <li lang="en">Japanese &amp; English</li>
+            </ul>
+          </a>
+        </li>
+        <li data-kind="game" class="square">
           <a href="https://unityroom.com/games/greedy-sister">
             <div class="cover">
               <img src="images/works/greedy-sister.webp" data-gif="images/works/greedy-sister.gif" width="512" height="512" alt="">
             </div>
             <time datetime="2026-12-27">2026.12.27</time>
-            <h3>ケーキをがめる強欲な姉<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>ケーキを切って取り分の点数を競う対戦ゲーム。相手が取る一切れを当てたら「ひとくちちょうだい！」</p>
+            <h3><span lang="ja">ケーキをがめる強欲な姉</span><span lang="en">My Greedy Sister Wants All the Cake</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">ケーキを切って取り分の点数を競う対戦ゲーム。相手が取る一切れを当てたら「ひとくちちょうだい！」</p>
+            <p lang="en">Cut the cake and compete for the tastiest slice. Guess which one your opponent will pick and you get a bite!</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
               <li>unityroom</li>
-              <li>ブラウザ</li>
-              <li>オンライン対戦</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
+              <li><span lang="ja">オンライン対戦</span><span lang="en">Online multiplayer</span></li>
             </ul>
           </a>
         </li>
-        <li data-kind="game" class="unityroom">
+        <li data-kind="game" class="square">
           <a href="https://unityroom.com/games/pink_nyoro">
             <div class="cover">
               <img src="images/works/pink_nyoro.webp" data-gif="images/works/pink_nyoro.gif" width="512" height="512" alt="">
             </div>
             <time datetime="2026-12-20">2026.12.20</time>
-            <h3>ピンクにするニョロ姉<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>シマエナガから宇宙まで、全部ピンクに！ 塗って稼いで、仲間や道具を増やしていくゲーム。</p>
+            <h3><span lang="ja">ピンクにするニョロ姉</span><span lang="en">Big Sis Nyoro Paints It Pink</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">シマエナガから宇宙まで、全部ピンクに！ 塗って稼いで、仲間や道具を増やしていくゲーム。</p>
+            <p lang="en">Paint everything pink, from fluffy little birds to outer space. Spend your earnings on new tools and friends to help you paint.</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
               <li>unityroom</li>
-              <li>ブラウザ</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
             </ul>
           </a>
         </li>
-        <li data-kind="game" class="unityroom">
+        <li data-kind="game" class="square">
           <a href="https://unityroom.com/games/yuiman">
             <div class="cover">
-              <img src="images/works/yuiman.webp" data-gif="images/works/yuiman.gif" width="512" height="512" alt="">
+              <img src="images/works/yuiman.webp" data-gif="images/works/yuiman.gif" width="512" height="512" loading="lazy" alt="">
             </div>
             <time datetime="2026-12-13">2026.12.13</time>
-            <h3><span>ユイマン・<wbr>コミュニケーション</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>「あら、そう」に「争う」が潜む。弾幕をよけ、隠れた言葉を撃ち抜く東方二次創作。</p>
+            <h3><span lang="ja">ユイマン・<wbr>コミュニケーション</span><span lang="en">Yuiman Communication</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">「あら、そう」に「争う」が潜む。弾幕をよけ、隠れた言葉を撃ち抜く東方二次創作。</p>
+            <p lang="en">Dodge bullets and shoot the words hidden in Japanese phrases in this Touhou fan game.</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
               <li>unityroom</li>
-              <li>ブラウザ</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
             </ul>
           </a>
         </li>
-        <li data-kind="game" class="unityroom">
+        <li data-kind="game" class="square">
           <a href="https://unityroom.com/games/koakuma">
             <div class="cover">
-              <img src="images/works/koakuma.webp" data-gif="images/works/koakuma.gif" width="512" height="512" alt="">
+              <img src="images/works/koakuma.webp" data-gif="images/works/koakuma.gif" width="512" height="512" loading="lazy" alt="">
             </div>
             <time datetime="2026-12-05">2026.12.05</time>
-            <h3><span>目的の本を<wbr>なんとか<wbr>見つける<wbr>程度の能力</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>飛び交う本からパチュリーの注文に合う本を集めよう。制限時間は60秒。東方二次創作。</p>
+            <h3><span lang="ja">目的の本を<wbr>なんとか<wbr>見つける<wbr>程度の能力</span><span lang="en">Somehow Finding the Right Book</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">飛び交う本からパチュリーの注文に合う本を集めよう。制限時間は60秒。東方二次創作。</p>
+            <p lang="en">You have 60 seconds to pluck the books Patchouli wants out of the air. A Touhou fan game.</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
               <li>unityroom</li>
-              <li>ブラウザ</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
             </ul>
           </a>
         </li>
-        <li data-kind="game" class="unityroom">
+        <li data-kind="game" class="square">
           <a href="https://unityroom.com/games/not_nodobotoke">
             <div class="cover">
               <img src="images/works/not_nodobotoke.webp" data-gif="images/works/not_nodobotoke.gif" width="512" height="512" loading="lazy" alt="">
             </div>
             <time datetime="2026-12-04">2026.12.04</time>
-            <h3><span>これは<wbr>喉仏では<wbr>ありません</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>骨をくるくる回して、喉仏かどうかを見分ける30秒。難しいモードでは火葬場が停電します。</p>
+            <h3><span lang="ja">これは<wbr>喉仏では<wbr>ありません</span><span lang="en">This Is Not an Adam’s Apple</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">骨をくるくる回して、喉仏かどうかを見分ける30秒。難しいモードでは火葬場が停電します。</p>
+            <p lang="en">Spin each bone and decide if it’s an Adam’s apple. You get 30 seconds. On hard mode, the lights go out at the crematorium.</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
               <li>unityroom</li>
-              <li>ブラウザ</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
             </ul>
           </a>
         </li>
-        <li data-kind="game" class="unityroom">
+        <li data-kind="game" class="square">
           <a href="https://unityroom.com/games/kankeiba">
             <div class="cover">
               <img src="images/works/kankeiba.webp" data-gif="images/works/kankeiba.gif" width="512" height="512" loading="lazy" alt="">
             </div>
             <time datetime="2026-12-03">2026.12.03</time>
-            <h3>勘で作った競馬ゲーム<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>競馬用語だけ教わって作った、たぶん競馬なゲーム。推し馬を選んで春夏秋冬の4レースに挑戦。</p>
+            <h3><span lang="ja">勘で作った競馬ゲーム</span><span lang="en">Horse Racing by Guesswork</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">競馬用語だけ教わって作った、たぶん競馬なゲーム。推し馬を選んで春夏秋冬の4レースに挑戦。</p>
+            <p lang="en">I knew the jargon, so I made a game that’s probably horse racing. Pick a favorite and race through all four seasons.</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
               <li>unityroom</li>
-              <li>ブラウザ</li>
-              <li>オンライン対戦</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
+              <li><span lang="ja">オンライン対戦</span><span lang="en">Online multiplayer</span></li>
             </ul>
           </a>
         </li>
-        <li data-kind="game" class="unityroom">
+        <li data-kind="game" class="square">
           <a href="https://unityroom.com/games/hajiki_rhythm">
             <div class="cover">
               <img src="images/works/hajiki_rhythm.webp" data-gif="images/works/hajiki_rhythm.gif" width="512" height="512" loading="lazy" alt="">
             </div>
             <time datetime="2026-12-02">2026.12.02</time>
-            <h3>はじきのリズムで<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>文章題の数字を「速さ・時間・きょり」に振り分けよう。関係ない問題は紙ごとはじき返せ！</p>
+            <h3><span lang="ja">はじきのリズムで</span><span lang="en">Speed, Time, Distance … Swipe!</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">文章題の数字を「速さ・時間・きょり」に振り分けよう。関係ない問題は紙ごとはじき返せ！</p>
+            <p lang="en">Sort the numbers in each word problem into speed, time and distance. Wrong kind of problem? Swipe the whole sheet away!</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
               <li>unityroom</li>
-              <li>ブラウザ</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
             </ul>
           </a>
         </li>
-        <li data-kind="game" class="unityroom">
+        <li data-kind="game" class="square">
           <a href="https://unityroom.com/games/stop_melos">
             <div class="cover">
               <img src="images/works/stop_melos.webp" data-gif="images/works/stop_melos.gif" width="512" height="512" loading="lazy" alt="">
             </div>
             <time datetime="2026-11-30">2026.11.30</time>
-            <h3>止まれメロス<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>走り出したメロスを、資材を置いて食い止めよう。セリヌンティウスが頼りの物理パズル。</p>
+            <h3><span lang="ja">止まれメロス</span><span lang="en">Stop, Melos!</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">走り出したメロスを、資材を置いて食い止めよう。セリヌンティウスが頼りの物理パズル。</p>
+            <p lang="en">Melos is on the run. Put obstacles in his path and count on his friend Selinuntius for help in this physics puzzle.</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
               <li>unityroom</li>
-              <li>ブラウザ</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
             </ul>
           </a>
         </li>
-        <li data-kind="game" class="unityroom">
+        <li data-kind="game" class="square">
           <a href="https://unityroom.com/games/carthago_must_die">
             <div class="cover">
               <img src="images/works/carthago_must_die.webp" data-gif="images/works/carthago_must_die.gif" width="512" height="512" loading="lazy" alt="">
             </div>
             <time datetime="2026-11-30">2026.11.30</time>
-            <h3><span>カルタゴ滅ぶべし、<wbr>何が何でも</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>どんなお題からでも連想をつないで、最後は「カルタゴ滅ぶべし！」にこじつけよう。</p>
+            <h3><span lang="ja">カルタゴ滅ぶべし、<wbr>何が何でも</span><span lang="en">Carthage Must Fall, No Matter What</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">どんなお題からでも連想をつないで、最後は「カルタゴ滅ぶべし！」にこじつけよう。</p>
+            <p lang="en">Start with any topic and follow a chain of associations until you can declare, “Carthage must be destroyed!”</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
               <li>unityroom</li>
-              <li>ブラウザ</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
             </ul>
           </a>
         </li>
-        <li data-kind="game" class="unityroom">
+        <li data-kind="game" class="square">
           <a href="https://unityroom.com/games/tetrisia_reiwa">
             <div class="cover">
               <img src="images/works/tetrisia_reiwa.webp" data-gif="images/works/tetrisia_reiwa.gif" width="512" height="512" loading="lazy" alt="">
             </div>
             <time datetime="2026-11-29">2026.11.29</time>
-            <h3><span>上原ミノ子は<wbr>テトリスで<wbr>貴方が<wbr>キレている所を<wbr>見たい</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>ミノ子が次々に送り込む、変な形のブロックたち。最後の特殊ミノまで置けるかな？</p>
+            <h3><span lang="ja">上原ミノ子は<wbr>テトリスで<wbr>貴方が<wbr>キレている所を<wbr>見たい</span><span lang="en">Minoko Uehara Wants to See You Rage at Tetris</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">ミノ子が次々に送り込む、変な形のブロックたち。最後の特殊ミノまで置けるかな？</p>
+            <p lang="en">Minoko keeps sending you stranger and stranger blocks. Can you fit them all, right down to the final piece?</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
               <li>unityroom</li>
-              <li>ブラウザ</li>
-              <li>オンライン対戦</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
+              <li><span lang="ja">オンライン対戦</span><span lang="en">Online multiplayer</span></li>
             </ul>
           </a>
         </li>
@@ -249,11 +313,12 @@
             <div class="cover"><img src="images/works/board.png" width="996" height="559" loading="lazy" alt=""></div>
             <time datetime="2026-05-09">2026.05.09</time>
             <h3>The Board Game You Don't Know<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>後輩がルールを教えてくれない。相手の一手と会話から勝ち方を探る短編パズル。</p>
+            <p lang="ja">後輩がルールを教えてくれない。相手の一手と会話から勝ち方を探る短編パズル。</p>
+            <p lang="en">Your opponent won’t explain the rules. Watch their moves and listen for clues in this short puzzle game.</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
               <li>itch.io</li>
-              <li>ブラウザ</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
             </ul>
           </a>
         </li>
@@ -262,23 +327,25 @@
             <div class="cover"><img src="images/works/yacht.png" width="886" height="498" loading="lazy" alt=""></div>
             <time datetime="2026-05-03">2026.05.03</time>
             <h3>a la Yacht<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>サイコロを振るのはAI。作戦を練って出目を改造し、目指せ10兆ドル！</p>
+            <p lang="ja">サイコロを振るのはAI。作戦を練って出目を改造し、目指せ10兆ドル！</p>
+            <p lang="en">The AI rolls the dice. You plan the strategy and rig the rolls. Can you make $10 trillion?</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
               <li>itch.io</li>
-              <li>ブラウザ</li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
             </ul>
           </a>
         </li>
         <li data-kind="game">
           <a href="WORDLEja/index.html">
-            <div class="cover"><img src="images/works/wordle.png" width="960" height="540" loading="lazy" alt="回答履歴は「あせるねこ」「ほしぞらを」「とびまわる」"></div>
+            <div class="cover"><img src="images/works/wordle.png" width="960" height="540" loading="lazy" data-alt-en="The three guesses read aseruneko, hoshizora o and tobimawaru in hiragana." alt="回答履歴は「あせるねこ」「ほしぞらを」「とびまわる」"></div>
             <time datetime="2022-01-15">2022.01.15</time>
             <h3>WORDLE ja<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>ひらがな5文字の言葉当て。好きなシード値を選んで、何度でも挑戦できます。</p>
+            <p lang="ja">ひらがな5文字の言葉当て。好きなシード値を選んで、何度でも挑戦できます。</p>
+            <p lang="en">Guess a five-character word in hiragana. Choose a seed to play as many times as you like.</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
-              <li>ブラウザ</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
             </ul>
           </a>
         </li>
@@ -286,11 +353,12 @@
           <a href="https://www.nicovideo.jp/user/94624768/series/102045">
             <div class="cover"><img src="images/works/world-of-horror.jpg" width="640" height="360" loading="lazy" alt=""></div>
             <time datetime="2020-03-01">2020.03.01</time>
-            <h3>きりたんの恐怖の世界<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>東北きりたんとずん子が口裂け女や赤マントに挑む『恐怖の世界』の実況。番外編を含む全21本。</p>
+            <h3><span lang="ja">きりたんの恐怖の世界</span><span lang="en">Kiritan’s World of Horror</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">東北きりたんとずん子が口裂け女や赤マントに挑む『恐怖の世界』の実況。番外編を含む全21本。</p>
+            <p lang="en">Join Tohoku Kiritan and Zunko as they face the Slit-Mouthed Woman, Aka Manto and more. All 21 episodes, including extras.</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>動画</li>
-              <li>ニコニコ動画</li>
+              <li><span lang="ja">動画</span><span lang="en">Video</span></li>
+              <li><span lang="ja">ニコニコ動画</span><span lang="en">Niconico</span></li>
             </ul>
           </a>
         </li>
@@ -298,11 +366,12 @@
           <a href="https://orteil.dashnet.org/igm/?g=https://aseruneko.github.io/works/haishinclicker/haishinclicker.txt">
             <div class="cover stream"><img src="works/haishinclicker/src/game_jikkyou.png" width="256" height="256" loading="lazy" alt=""></div>
             <time datetime="2020-02-22">2020.02.22</time>
-            <h3>配信クリッカー<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>配信者になって、クリックでチャンネル登録者を増やすゲーム。Idle Game Makerで制作。</p>
+            <h3><span lang="ja">配信クリッカー</span><span lang="en">Streamer Clicker</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">配信者になって、クリックでチャンネル登録者を増やすゲーム。Idle Game Makerで制作。</p>
+            <p lang="en">Become a streamer and grow your subscriber count one click at a time. Made with Idle Game Maker.</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>無料</li>
-              <li>ブラウザ</li>
+              <li><span lang="ja">無料</span><span lang="en">Free</span></li>
+              <li><span lang="ja">ブラウザ</span><span lang="en">Browser</span></li>
             </ul>
           </a>
         </li>
@@ -310,11 +379,12 @@
           <a href="https://www.nicovideo.jp/watch/sm36353767">
             <div class="cover"><img src="images/works/door.jpg" width="960" height="540" loading="lazy" alt=""></div>
             <time datetime="2020-02-12">2020.02.12</time>
-            <h3>きりたん in 精神病棟<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>Rusty Lakeのゲーム『The White Door』のVOICEROID実況プレイ。完結済み。</p>
+            <h3><span lang="ja">きりたん in 精神病棟</span><span lang="en">Kiritan in the Psych Ward</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p lang="ja">Rusty Lakeのゲーム『The White Door』のVOICEROID実況プレイ。完結済み。</p>
+            <p lang="en">A complete playthrough of Rusty Lake’s The White Door with VOICEROID commentary.</p>
             <ul class="work-tags" aria-label="作品タグ">
-              <li>動画</li>
-              <li>ニコニコ動画</li>
+              <li><span lang="ja">動画</span><span lang="en">Video</span></li>
+              <li><span lang="ja">ニコニコ動画</span><span lang="en">Niconico</span></li>
             </ul>
           </a>
         </li>
@@ -329,28 +399,28 @@
             <path fill="var(--ink)" d="M11 4h2v12h-2zM3 5h6v2H3zm0 4h6v2H3zm12-4h6v2h-6zm0 4h6v2h-6z"/>
           </svg>note
         </h2>
-        <a href="https://note.com/aseruneko">記事一覧へ<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://note.com/aseruneko"><span lang="ja">記事一覧へ</span><span lang="en">All articles</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <ul class="articles">
         <li>
           <a href="https://note.com/aseruneko/n/nb14a7cbaf5f0">
             <div class="cover"><img src="images/ranked-match-note.webp" width="640" height="335" loading="lazy" alt=""></div>
             <time datetime="2026-12-29">2026.12.29</time>
-            <h3><span>真面目に<wbr>ランクマッチ<wbr>作ったけど<wbr>参加者0人</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <h3><span lang="ja">真面目に<wbr>ランクマッチ<wbr>作ったけど<wbr>参加者0人</span><span lang="en">I Built Ranked Matchmaking and Nobody Joined</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
           </a>
         </li>
         <li>
           <a href="https://note.com/aseruneko/n/n75f723f36774">
             <div class="cover"><img src="images/games-note.png" width="640" height="335" loading="lazy" alt=""></div>
             <time datetime="2026-12-26">2026.12.26</time>
-            <h3><span>私が作った<wbr>ゲームたちの<wbr>紹介と動機</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <h3><span lang="ja">私が作った<wbr>ゲームたちの<wbr>紹介と動機</span><span lang="en">The Games I Made and Why I Made Them</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
           </a>
         </li>
         <li>
           <a href="https://note.com/aseruneko/n/n55279a3a9fa8">
             <div class="cover"><img src="images/ai-note.png" width="640" height="335" loading="lazy" alt=""></div>
             <time datetime="2026-12-26">2026.12.26</time>
-            <h3><span>AIでゲーム？<wbr>Slop?を<wbr>1ヶ月で9本<wbr>作成した件の<wbr>懺悔と論考</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <h3><span lang="ja">AIでゲーム？<wbr>Slop?を<wbr>1ヶ月で9本<wbr>作成した件の<wbr>懺悔と論考</span><span lang="en">Nine AI Games in One Month. Slop? A Confession and a Look Back</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
           </a>
         </li>
       </ul>
@@ -358,9 +428,12 @@
 
     <section id="about" class="about wrap" aria-labelledby="about-title">
       <h2 class="pixel" id="about-title"><img src="images/mark.svg" width="40" height="33" alt="">About</h2>
-      <p>Flash全盛期からネットを<wbr>うろうろしている、<wbr>あせるねこです。</p>
-      <p>大学では社会学とジェンダーを学び、<wbr>今はWebエンジニアとして働いています。</p>
-      <p>ボードゲームとTRPG、<wbr>それからペンギンと<wbr>スズメ目の鳥が好きです。</p>
+      <p lang="ja">Flash全盛期からネットを<wbr>うろうろしている、<wbr>あせるねこです。</p>
+      <p lang="en">I’m aseruneko. I’ve been wandering the web since the heyday of Flash.</p>
+      <p lang="ja">大学では社会学とジェンダーを学び、<wbr>今はWebエンジニアとして働いています。</p>
+      <p lang="en">I studied sociology and gender at university and now work as a web engineer.</p>
+      <p lang="ja">ボードゲームとTRPG、<wbr>それからペンギンと<wbr>スズメ目の鳥が好きです。</p>
+      <p lang="en">I love board games, tabletop RPGs, penguins and perching birds.</p>
     </section>
 
     <section id="contact" class="contact" aria-labelledby="contact-title">
@@ -371,7 +444,8 @@
             <path stroke="#332350" stroke-width="2" d="M2 3h2v2h2v2h3v2h2v1h2V9h2V7h3V5h2V3h2" fill="none"/>
           </svg>Contact
         </h2>
-        <p>ご連絡はメールかXへどうぞ。</p>
+        <p lang="ja">ご連絡はメールかXへどうぞ。</p>
+        <p lang="en">You can reach me by email or on X.</p>
         <div class="contact-links">
           <a href="mailto:aseruneko@gmail.com">aseruneko@gmail.com <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="https://x.com/aseruneko"><svg aria-hidden="true"><use href="#x"/></svg>@aseruneko <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -388,7 +462,7 @@
       <a href="https://note.com/aseruneko">note</a>
       <a href="https://atcoder.jp/users/aseruneko">AtCoder</a>
     </div>
-    <a class="back" href="#top" aria-label="ページの先頭へ"><svg aria-hidden="true"><use href="#down"/></svg></a>
+    <a class="back" href="#top" aria-label="ページの先頭へ" data-label-en="Back to top"><svg aria-hidden="true"><use href="#down"/></svg></a>
   </footer>
 </body>
 </html>

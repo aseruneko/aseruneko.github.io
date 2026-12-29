@@ -1,6 +1,41 @@
 (() => {
+  const root = document.documentElement;
+  const language = document.querySelector('.language');
   const filters = document.querySelector('.filters');
   const projects = document.querySelectorAll('.projects > li');
+  const result = document.querySelector('#result');
+  const localizedAttributes = [];
+
+  function translateAttribute(element, attribute, english) {
+    const japanese = element.getAttribute(attribute);
+    localizedAttributes.push(() => {
+      element.setAttribute(attribute, root.lang === 'en' ? english : japanese);
+    });
+  }
+
+  for (const element of document.querySelectorAll('[data-label-en]')) {
+    translateAttribute(element, 'aria-label', element.dataset.labelEn);
+  }
+  for (const image of document.querySelectorAll('[data-alt-en]')) {
+    translateAttribute(image, 'alt', image.dataset.altEn);
+  }
+  for (const tags of document.querySelectorAll('.work-tags')) {
+    translateAttribute(tags, 'aria-label', 'Tags');
+  }
+  const japaneseTitle = document.title;
+  const englishTitle = 'aseruneko | Games, videos and writing';
+  translateAttribute(document.querySelector('meta[property="og:title"]'), 'content', englishTitle);
+  for (const meta of document.querySelectorAll('meta[name="description"], meta[property="og:description"]')) {
+    translateAttribute(meta, 'content', 'Explore games by aseruneko, including Mochi Tower Man and My Card Is Mochi, plus playthroughs and articles about making games.');
+  }
+
+  function announceResults() {
+    const selected = filters.querySelector('[aria-pressed="true"]');
+    const label = selected.querySelector('[lang="' + root.lang + '"]').textContent;
+    const count = document.querySelectorAll('.projects > li:not([hidden])').length;
+    result.textContent = root.lang === 'ja' ? label + '、' + count + '件' : label + ', ' + count + ' results';
+  }
+
   filters.hidden = false;
   filters.addEventListener('click', event => {
     const selected = event.target.closest('button');
@@ -10,12 +45,10 @@
     for (const button of filters.children) {
       button.setAttribute('aria-pressed', button === selected);
     }
-    let count = 0;
     for (const project of projects) {
       project.hidden = kind !== 'all' && project.dataset.kind !== kind;
-      if (!project.hidden) count++;
     }
-    document.querySelector('#result').textContent = selected.textContent + '、' + count + '件';
+    announceResults();
   });
 
   const sky = document.querySelector('.sky');
@@ -27,16 +60,47 @@
   const motion = document.querySelector('.motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mouse = matchMedia('(hover: hover) and (pointer: fine)');
-  const root = document.documentElement;
   let paused = reduced.matches;
   let inView = true;
   let frame, lastTime, elapsed = 0;
   let stars = [];
 
+  function updateMotionLabel() {
+    motion.title = root.lang === 'ja'
+      ? (paused ? 'アニメーションを再生' : 'アニメーションを停止')
+      : (paused ? 'Play animations' : 'Pause animations');
+    motion.setAttribute('aria-label', motion.title);
+  }
+
+  function updateLanguage() {
+    document.title = root.lang === 'en' ? englishTitle : japaneseTitle;
+    for (const button of language.children) {
+      button.setAttribute('aria-pressed', button.lang === root.lang);
+    }
+    localizedAttributes.forEach(update => update());
+    updateMotionLabel();
+    if (result.textContent) announceResults();
+    meow.textContent = '';
+  }
+
+  language.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    root.lang = button.lang;
+    try { localStorage.setItem('aseruneko.language', root.lang); } catch {}
+    updateLanguage();
+    resize();
+  });
+  updateLanguage();
+  language.hidden = false;
+
   // Fetch the original GIF only while a project is hovered or keyboard-focused.
   const previews = Array.from(document.querySelectorAll('img[data-gif]'), image => {
     const link = image.closest('a');
     const still = image.getAttribute('src');
+    if (image.parentElement.classList.contains('mochi')) {
+      image.parentElement.style.setProperty('--still', 'url("' + image.src + '")');
+    }
     function update() {
       const active = link.matches(':focus-visible') || (mouse.matches && link.matches(':hover'));
       const src = active && !paused && !document.hidden ? image.dataset.gif : still;
@@ -119,8 +183,7 @@
     }
     root.classList.toggle('paused', paused);
     root.classList.toggle('playing', !paused);
-    motion.title = paused ? 'アニメーションを再生' : 'アニメーションを停止';
-    motion.setAttribute('aria-label', motion.title);
+    updateMotionLabel();
     cancelAnimationFrame(frame);
     lastTime = 0;
     if (!paused && inView && !document.hidden) frame = requestAnimationFrame(tick);
@@ -156,13 +219,17 @@
     flight.style.removeProperty('--dy');
   });
 
-  const calls = ['にゃーん！', '無重力だにゃ', 'おさかな発見！', 'にゃっ！'];
+  const calls = {
+    ja: ['にゃーん！', '無重力だにゃ', 'おさかな発見！', 'にゃっ！'],
+    en: ['Meow!', 'I’m floating!', 'Fish spotted!', 'Mew!']
+  };
   let nextCall = 0;
   let hideCall;
   cat.disabled = false;
   cat.addEventListener('click', () => {
     clearTimeout(hideCall);
-    meow.textContent = calls[nextCall++ % calls.length];
+    const phrases = calls[root.lang];
+    meow.textContent = phrases[nextCall++ % phrases.length];
     hideCall = setTimeout(() => { meow.textContent = ''; }, 1600);
     if (!paused) {
       cat.getAnimations().forEach(animation => animation.cancel());

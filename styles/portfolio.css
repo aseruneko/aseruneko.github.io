@@ -42,7 +42,9 @@ button { background: none; border: 0; color: inherit; font: inherit; padding: 0;
 img, svg { display: block; }
 svg { width: 1em; height: 1em; flex-shrink: 0; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; }
-[hidden] { display: none !important; }
+[hidden],
+html[lang="ja"] :is(span, p, li)[lang="en"],
+html[lang="en"] :is(span, p, li)[lang="ja"] { display: none !important; }
 ::selection { color: var(--ink); background: var(--gold); }
 .wrap { width: var(--page); margin-inline: auto; }
 .pixel { font-family: "Pixelify Sans", monospace; font-weight: 700; line-height: 1; }
@@ -101,16 +103,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
     radial-gradient(ellipse at 32% 23%, #66d9f6 0 24%,#48aff1 25% 46%,#4464d0 47% 65%,#43338e 66%);
   animation: orbit 8s ease-in-out -3s infinite reverse;
 }
-header, nav, .social, .brand, .section-head, .filters, footer, footer div, .contact-links {
+header, nav, .controls, .language, .social, .brand, .section-head, .filters, footer, footer div, .contact-links {
   display: flex;
   align-items: center;
 }
 header, .section-head, footer { justify-content: space-between; }
-header { height: 94px; position: relative; z-index: 2; }
+header { height: 94px; position: relative; z-index: 2; gap: clamp(16px, 2vw, 28px); }
 .brand { font-size: 30px; gap: 12px; letter-spacing: -.015em; }
 .brand img { width: 42px; height: auto; }
 .brand:hover img { transform: rotate(-12deg); }
-nav { gap: clamp(24px, 3vw, 44px); font-weight: 850; font-size: 18px; }
+nav { gap: clamp(20px, 2.5vw, 36px); margin-left: auto; font-weight: 850; font-size: 18px; }
 nav a, footer a, .contact a { transition: color .18s; }
 nav a:hover, footer a:hover, .contact a:hover { color: var(--gold); }
 .social { gap: 24px; padding-left: clamp(24px, 3vw, 44px); border-left: 1px solid #ffffff49; }
@@ -126,7 +128,25 @@ nav a:hover, footer a:hover, .contact a:hover { color: var(--gold); }
   border: 1px solid #d5ceff5e;
   transition: background-color .18s, border-color .18s;
 }
-.motion { margin-left: -8px; }
+.controls { gap: 14px; }
+.language {
+  padding: 3px;
+  border: 1px solid #d5ceff5e;
+  border-radius: 24px;
+  background: #100c30a6;
+  white-space: nowrap;
+}
+.language button {
+  padding: 5px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 800;
+  color: var(--soft);
+  border-radius: 20px;
+}
+.language button:hover { color: white; }
+.language button[aria-pressed="true"] { background: var(--lavender); color: #1f1443; }
+.language button:focus-visible { outline-offset: 1px; }
 .motion:hover, .back:hover { background: #bbb0ff28; border-color: currentColor; }
 .motion .play, .paused .motion .pause { display: none; }
 .paused .motion .play { display: block; }
@@ -147,6 +167,7 @@ h1 {
   white-space: nowrap;
   text-shadow: 0 .035em #c7baff, 0 .069em #7454c6, 0 .1em #392375;
 }
+h1:lang(en) { font-family: Nunito, sans-serif; font-weight: 1000; letter-spacing: -.045em; }
 .cta {
   display: inline-flex;
   justify-content: center;
@@ -269,7 +290,16 @@ time {
   transition: box-shadow .25s, transform .25s;
 }
 .cover img { width: 100%; height: 100%; object-fit: cover; }
-.unityroom .cover { aspect-ratio: 1; }
+.square .cover { aspect-ratio: 1; }
+/* Keep the full itch.io art visible alongside square covers. */
+.mochi::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background: var(--still) center / cover;
+  filter: blur(14px) brightness(.7);
+}
+.mochi img { position: relative; object-fit: contain; }
 .stream { background: #282434 url("../works/haishinclicker/src/catground.png") center / cover; }
 .stream img { object-fit: contain; padding: 4%; filter: drop-shadow(0 3px 8px #0008); }
 a:is(:hover,:focus-visible) .cover {
@@ -292,6 +322,7 @@ h3 svg { color: var(--lavender); width: .75em; height: .75em; }
 h3 span { word-break: keep-all; overflow-wrap: anywhere; }
 a:hover h3, a:hover h3 svg { color: var(--gold); }
 .projects p { font-size: 14px; color: var(--soft); letter-spacing: .03em; }
+.projects p:lang(en) { letter-spacing: normal; line-height: 1.6; }
 .work-tags {
   display: flex;
   flex-wrap: wrap;
@@ -362,6 +393,10 @@ footer div { gap: 28px; margin-left: auto; margin-right: 36px; }
 
 @media (max-width: 1050px) {
   :root { --page: 88%; }
+  .social { display: none; }
+  .controls { gap: 10px; }
+  .language button { padding: 5px 9px; font-size: 13px; }
+  nav { gap: 18px; font-size: 16px; }
   .flight { margin-right: 1%; }
   .hello { padding-left: 0; }
   .saturn { top: 20%; right: 4%; }
@@ -375,9 +410,8 @@ footer div { gap: 28px; margin-left: auto; margin-right: 36px; }
   header { height: 75px; }
   .brand { font-size: 25px; gap: 8px; }
   .brand img { width: 34px; }
-  nav { font-size: 16px; gap: 22px; }
-  .social { display: none; }
-  .motion { width: 36px; height: 36px; margin-left: 0; }
+  nav { gap: 14px; }
+  .motion { width: 36px; height: 36px; }
   .intro { min-height: 380px; }
   h1 { font-size: 8.1vw; }
   .cta { font-size: 15px; padding: 10px 21px; min-width: 160px; }
@@ -386,19 +420,19 @@ footer div { gap: 28px; margin-left: auto; margin-right: 36px; }
   .section-head { margin-bottom: 25px; }
   .filters button { padding: 8px 16px; }
   .projects { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 28px; }
-  .unityroom { grid-column: 1/-1; }
-  .unityroom a {
+  .square { grid-column: 1/-1; }
+  .square a {
     display: grid;
     grid-template-columns: min(35%, 152px) minmax(0,1fr);
     gap: 5px 5%;
     align-content: center;
   }
   time { font-size: 12px; }
-  .unityroom .cover { grid-row: 1/5; width: 100%; align-self: center; border-radius: 12px; }
-  .unityroom .work-tags { margin-top: 3px; }
-  .unityroom time { margin: 0; }
-  .unityroom h3 { font-size: clamp(16px, 3vw, 19px); margin: 0; align-self: center; }
-  .unityroom p { align-self: start; font-size: clamp(13px, 2.6vw, 15px); line-height: 1.65; }
+  .square .cover { grid-row: 1/5; width: 100%; align-self: center; border-radius: 12px; }
+  .square .work-tags { margin-top: 3px; }
+  .square time { margin: 0; }
+  .square h3 { font-size: clamp(16px, 3vw, 19px); margin: 0; align-self: center; }
+  .square p { align-self: start; font-size: clamp(13px, 2.6vw, 15px); line-height: 1.65; }
   .writing { padding: 20px 0 52px; }
   .articles { grid-template-columns: 1fr; gap: 26px; }
   .articles a { grid-template-columns: min(35%, 152px) 1fr; gap: 4px 5%; }
@@ -406,9 +440,13 @@ footer div { gap: 28px; margin-left: auto; margin-right: 36px; }
   .articles .cover { border-radius: 9px; }
   footer div { gap: 18px; margin-right: 22px; }
 }
+@media (max-width: 700px) {
+  header { height: auto; padding-top: 14px; gap: 10px; flex-wrap: wrap; }
+  nav { order: 1; width: 100%; justify-content: space-between; margin: 0; }
+  nav a { padding-block: 5px; }
+}
 @media (max-width: 640px) {
   :root { --page: 89%; }
-  header { height: 68px; }
   .brand { font-size: 22px; gap: 6px; }
   .brand img { width: 31px; }
   nav { font-size: 14px; gap: clamp(9px, 3vw, 22px); }
@@ -420,7 +458,7 @@ footer div { gap: 28px; margin-left: auto; margin-right: 36px; }
   .hello { text-align: center; }
   h1 { font-size: min(14vw, 72px); }
   .cta { margin-left: 0; }
-  .saturn { width: 15vw; top: 14%; right: 4%; }
+  .saturn { width: 15vw; top: 18%; right: 4%; }
   .moon { width: 22px; left: 9%; top: 42%; }
   .works { padding-top: 34px; }
   .section-head { margin-bottom: 22px; gap: 12px; }
@@ -437,10 +475,9 @@ footer div { gap: 28px; margin-left: auto; margin-right: 36px; }
   footer { flex-wrap: wrap; gap: 16px; font-size: 14px; }
   footer div { order: -1; width: 100%; justify-content: space-between; gap: 8px; margin: 0; flex-wrap: wrap; }
 }
-@media (max-width: 485px) {
+@media (max-width: 380px) {
   .brand { font-size: 0; gap: 0; }
   .brand img { width: 34px; }
-  nav { gap: clamp(12px, 4vw, 20px); }
 }
 @media (max-width: 367px) {
   nav { gap: 10px; font-size: 13px; }
